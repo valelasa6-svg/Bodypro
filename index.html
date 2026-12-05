@@ -25,6 +25,16 @@ nav button{background:none;color:#9aa69d;padding:7px 4px;font-size:11px;flex:1}n
 input,select{width:100%;padding:12px;border-radius:11px;background:#0e1510;color:white;border:1px solid #3a493d;margin:6px 0 13px}
 label{font-size:13px;color:var(--muted)}.hidden{display:none}.stat{background:var(--panel2);padding:14px;border-radius:14px;flex:1}.stat b{font-size:23px;color:var(--lime);display:block}
 small{color:var(--muted)}.notice{font-size:12px;color:#aab6ad;margin-top:14px}
+.chatbox{background:#111912;border:1px solid #344536;border-radius:16px;padding:12px;min-height:180px;max-height:42vh;overflow:auto}
+.msg{padding:11px 13px;border-radius:14px;margin:8px 0;max-width:90%;line-height:1.4;font-size:14px}
+.bot{background:#263522;color:#f5f8f5;border-bottom-left-radius:4px}
+.user{background:#b5ff35;color:#101713;margin-left:auto;border-bottom-right-radius:4px}
+.chatinput{display:flex;gap:8px;align-items:center;margin-top:10px}
+.chatinput input{margin:0;min-width:0;flex:1}
+.chatinput button{background:var(--lime);color:#101713;padding:12px}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.quick button{background:#29372d;color:#eaf1eb;border:1px solid #405142;font-size:12px;padding:9px}
+nav button{font-size:10px}
 </style>
 </head>
 <body>
@@ -34,6 +44,7 @@ small{color:var(--muted)}.notice{font-size:12px;color:#aab6ad;margin-top:14px}
 <div class="eyebrow">BENVENUTO IN BODYPRO</div><h1>Oggi è il tuo giorno.</h1><p>Allenati. Migliora. Supera i tuoi limiti.</p>
 <div class="hero"><div class="eyebrow">ALLENAMENTO CONSIGLIATO</div><div class="visual">🏋️</div><h2>Petto e tricipiti</h2><p>5 esercizi · circa 45 minuti · recupero guidato</p><button class="primary" onclick="show('workouts')">INIZIA ALLENAMENTO</button></div>
 <div class="row"><div class="stat"><b id="homeDone">0</b><small>Serie registrate</small></div><div class="stat"><b>4</b><small>Giorni obiettivo / settimana</small></div></div>
+<div class="card"><h2>Parla con Coach BODYPRO</h2><p>Un compagno motivante per organizzare i tuoi allenamenti.</p><button class="secondary" onclick="show('coach')">APRI IL COACH</button></div>
 <div class="card"><h2>Il tuo percorso</h2><p>Completa il profilo per ricevere una scheda più adatta ai tuoi obiettivi.</p><button class="secondary" onclick="show('profile')">CONFIGURA PROFILO</button></div>
 </section>
 <section id="workouts" class="hidden">
@@ -52,12 +63,36 @@ small{color:var(--muted)}.notice{font-size:12px;color:#aab6ad;margin-top:14px}
 <div class="card"><label for="level">Livello</label><select id="level"><option>Principiante</option><option selected>Intermedio</option><option>Avanzato</option></select><label for="goal">Obiettivo</label><select id="goal"><option>Massa muscolare</option><option>Dimagrimento</option><option>Tonificazione</option><option>Forza e resistenza</option></select><label for="days">Giorni disponibili a settimana</label><select id="days"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select><button class="primary" onclick="saveProfile()">SALVA PREFERENZE</button><p id="profileMsg" class="muted"></p></div>
 <div class="card"><h2>Due modi di allenarti</h2><p><b>Automatico:</b> BODYPRO propone una scheda in base al tuo profilo.</p><p><b>Manuale:</b> scegli tu esercizi, serie, ripetizioni e recuperi.</p><small>Le schede automatiche personalizzate saranno implementate nella fase successiva.</small></div>
 </section>
+
+<section id="coach" class="hidden">
+<div class="eyebrow">IL TUO COMPAGNO DI ALLENAMENTO</div><h1>Coach BODYPRO</h1>
+<p>Motivante, amichevole e pronto ad aiutarti a fare un passo alla volta.</p>
+<div class="card">
+  <div class="row"><strong>🟢 Coach BODYPRO</strong><span class="tag">ANTEPRIMA</span></div>
+  <div class="chatbox" id="chatbox" aria-live="polite">
+    <div class="msg bot">Ciao! Sono Coach BODYPRO 💚 Raccontami il tuo obiettivo o chiedimi aiuto per organizzare il prossimo allenamento. Da dove vuoi iniziare?</div>
+  </div>
+  <div class="quick">
+    <button onclick="quickAsk('Voglio aumentare la massa muscolare')">Aumentare massa</button>
+    <button onclick="quickAsk('Sono principiante, come inizio?')">Sono principiante</button>
+    <button onclick="quickAsk('Come posso organizzare il recupero?')">Recupero</button>
+  </div>
+  <div class="chatinput">
+    <input id="chatInput" type="text" placeholder="Scrivi al tuo coach…" maxlength="500">
+    <button onclick="sendChat()" aria-label="Invia messaggio">➤</button>
+  </div>
+  <p class="notice">Questa è una demo con risposte dimostrative. Il collegamento a un vero servizio AI verrà aggiunto tramite un backend sicuro. Non inserire dati sanitari o personali sensibili in questa anteprima.</p>
+</div>
+<div class="card"><h2>Il metodo del coach</h2><p>🎯 Obiettivi realistici</p><p>🤝 Incoraggiamento senza giudizi</p><p>📈 Progressione graduale e attenzione alla tecnica</p><p>🛟 In caso di dolore o problemi di salute, fermati e chiedi il parere di un professionista.</p></div>
+</section>
+
 <p class="notice">BODYPRO è un prototipo dimostrativo: i dati vengono salvati solo su questo dispositivo. Non sostituisce la valutazione di un professionista dell'esercizio fisico.</p>
 </main>
 <nav>
 <button class="active" data-page="home" onclick="show('home')"><span>⌂</span>Home</button>
 <button data-page="workouts" onclick="show('workouts')"><span>🏋</span>Allenamenti</button>
 <button data-page="library" onclick="show('library')"><span>▦</span>Esercizi</button>
+<button data-page="coach" onclick="show('coach')"><span>✦</span>Coach AI</button>
 <button data-page="progress" onclick="show('progress')"><span>↗</span>Progressi</button>
 <button data-page="profile" onclick="show('profile')"><span>◉</span>Profilo</button>
 </nav>
@@ -70,6 +105,20 @@ document.getElementById("complete").onclick=()=>{completed=Math.min(16,completed
 document.getElementById("muscles").innerHTML=["Petto","Schiena","Spalle","Bicipiti","Tricipiti","Gambe","Addominali","Glutei"].map(x=>`<div class="exercise"><strong>${x}</strong><span class="tag">ESPLORA →</span></div>`).join("");
 function saveWeight(){let v=document.getElementById("weight").value;if(!v)return;localStorage.setItem("bp_weight",v);document.getElementById("weightMsg").textContent="Peso salvato su questo dispositivo: "+v+" kg."}
 function saveProfile(){["level","goal","days"].forEach(k=>localStorage.setItem("bp_"+k,document.getElementById(k).value));document.getElementById("profileMsg").textContent="Preferenze salvate su questo dispositivo."}
+
+function addMessage(text,kind){const box=document.getElementById("chatbox");const d=document.createElement("div");d.className="msg "+kind;d.textContent=text;box.appendChild(d);box.scrollTop=box.scrollHeight}
+function coachReply(text){
+ const t=text.toLowerCase();
+ if(t.includes("massa")||t.includes("muscol")) return "Ottimo obiettivo! 💚 Per costruire un programma sensato dobbiamo conoscere esperienza, giorni disponibili e attrezzatura. In generale, cura la tecnica, aumenta il carico gradualmente e lascia tempo al recupero. Vuoi partire dal tuo livello e dai giorni che hai a disposizione?";
+ if(t.includes("principiante")||t.includes("inizio")) return "Benvenuto! Si parte con calma: impariamo prima i movimenti fondamentali, scegliamo pochi esercizi e puntiamo sulla costanza. Se sei alle prime armi, può essere utile farti seguire da un istruttore per imparare la tecnica.";
+ if(t.includes("recuper")||t.includes("riposo")) return "Il recupero fa parte dell'allenamento. Alterna i gruppi muscolari, rispetta le pause previste e non allenarti attraverso il dolore. Se senti dolore persistente o insolito, interrompi e chiedi consiglio a un professionista.";
+ if(t.includes("dimagr")||t.includes("peso")) return "Possiamo impostare un percorso graduale che unisca allenamento sostenibile e abitudini sane. Evitiamo promesse rapide: contano continuità, recupero e obiettivi realistici. Per indicazioni nutrizionali personalizzate, rivolgiti a un dietista o nutrizionista.";
+ return "Grazie per avermelo raccontato! 💚 Per aiutarti meglio, dimmi qual è il tuo obiettivo, da quanto ti alleni e quanti giorni alla settimana puoi dedicare alla palestra. Ricorda: questa chat è una demo e non sostituisce un coach qualificato.";
+}
+function sendChat(){const input=document.getElementById("chatInput");const text=input.value.trim();if(!text)return;addMessage(text,"user");input.value="";setTimeout(()=>addMessage(coachReply(text),"bot"),250)}
+function quickAsk(text){document.getElementById("chatInput").value=text;sendChat()}
+document.getElementById("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
+
 (function(){let w=localStorage.getItem("bp_weight");if(w)document.getElementById("weight").value=w;["level","goal","days"].forEach(k=>{let v=localStorage.getItem("bp_"+k);if(v)document.getElementById(k).value=v});render()})();
 </script>
 </body></html>
